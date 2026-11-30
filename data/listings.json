@@ -185,6 +185,32 @@
  ],
  "runs": [
   {
+   "runAt": "2026-12-01T07:45:02+09:00",
+   "status": "success",
+   "newCount": 0,
+   "goneCount": 0,
+   "totalActive": 4,
+   "note": "再確認: 継続4件 / 対象外0件 / 掲載終了0件 / 確認できず0件 / 新規0件",
+   "sources": [
+    {
+     "name": "CHINTAI",
+     "ok": true
+    },
+    {
+     "name": "HOME'S",
+     "ok": true
+    },
+    {
+     "name": "SUUMO",
+     "ok": true
+    },
+    {
+     "name": "athome",
+     "ok": true
+    }
+   ]
+  },
+  {
    "runAt": "2026-12-01T03:20:46+09:00",
    "status": "success",
    "newCount": 0,
@@ -289,5 +315,5 @@
    "totalActive": 4
   }
  ],
- "updatedAt": "2026-12-01T03:20:46+09:00"
+ "updatedAt": "2026-12-01T07:45:02+09:00"
 }
