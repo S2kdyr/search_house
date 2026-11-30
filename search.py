@@ -115,6 +115,10 @@ def card_status(text):
 
 DUO_LAYOUTS = {"1LDK", "2K", "2DK", "2LDK", "3K", "3DK", "3LDK", "4LDK"}
 
+# 2026-12-01 追加: JR京浜東北線の対象駅（この駅が最寄りで徒歩15分以内なら対象）
+KEIHIN_STATIONS = ["大森", "大井町", "川崎", "鶴見", "新子安"]
+MAX_WALK_MINUTES = 15
+
 
 def qualifies(d, rent_card, init_card, category):
     if rent_card != "ok" or init_card != "ok":
@@ -134,6 +138,8 @@ def qualifies(d, rent_card, init_card, category):
         return False
     if d.get("floor") is not None and d["floor"] < 2:
         return False
+    if d.get("walkMinutes") is not None and d["walkMinutes"] > MAX_WALK_MINUTES:
+        return False
     if d.get("structureGroup") == "wood":
         return False
     if "ユニットバス" in (d.get("_raw") or "") and not d.get("bathSeparate"):
@@ -142,34 +148,61 @@ def qualifies(d, rent_card, init_card, category):
 
 
 SEARCH_PAGES = [
+    # (サイト名, 検索ページURL, 詳細URLの正規表現, 必須の最寄り駅リスト or None)
+    # None = 大田区の一覧（従来範囲）。駅リストがある場合は、その駅が最寄りの物件だけを対象にする
     ("HOME'S",
      "https://www.homes.co.jp/chintai/tokyo/ota-city/list/",
-     r"https://www\.homes\.co\.jp/chintai/room/[0-9a-f]{20,}/"),
+     r"https://www\.homes\.co\.jp/chintai/room/[0-9a-f]{20,}/", None),
     ("athome",
      "https://www.athome.co.jp/chintai/tokyo/ota-city/list/",
-     r"https://www\.athome\.co\.jp/chintai/[0-9]{6,}/"),
+     r"https://www\.athome\.co\.jp/chintai/[0-9]{6,}/", None),
     ("CHINTAI",
      "https://www.chintai.net/tokyo/area/13111/list/",
-     r"https://www\.chintai\.net/detail/bk/[A-Za-z0-9]+/"),
+     r"https://www\.chintai\.net/detail/bk/[A-Za-z0-9]+/", None),
     ("SUUMO",
      "https://suumo.jp/chintai/tokyo/sc_ota/",
-     r"https://suumo\.jp/chintai/jnc_[0-9]+/"),
+     r"https://suumo\.jp/chintai/jnc_[0-9]+/", None),
+    # --- 2026-12-01 拡張: JR京浜東北線（大森・大井町・川崎・鶴見・新子安）徒歩15分以内 ---
+    ("athome",
+     "https://www.athome.co.jp/chintai/tokyo/shinagawa-city/list/",
+     r"https://www\.athome\.co\.jp/chintai/[0-9]{6,}/", ["大井町", "大森"]),
+    ("athome",
+     "https://www.athome.co.jp/chintai/kanagawa/kawasaki-city/list/",
+     r"https://www\.athome\.co\.jp/chintai/[0-9]{6,}/", ["川崎"]),
+    ("athome",
+     "https://www.athome.co.jp/chintai/kanagawa/yokohama-city/list/",
+     r"https://www\.athome\.co\.jp/chintai/[0-9]{6,}/", ["鶴見", "新子安"]),
+    ("CHINTAI",
+     "https://www.chintai.net/tokyo/area/13109/list/",
+     r"https://www\.chintai\.net/detail/bk/[A-Za-z0-9]+/", ["大井町", "大森"]),
+    ("CHINTAI",
+     "https://www.chintai.net/kanagawa/area/14131/list/",
+     r"https://www\.chintai\.net/detail/bk/[A-Za-z0-9]+/", ["川崎"]),
+    ("CHINTAI",
+     "https://www.chintai.net/kanagawa/area/14102/list/",
+     r"https://www\.chintai\.net/detail/bk/[A-Za-z0-9]+/", ["鶴見"]),
+    ("CHINTAI",
+     "https://www.chintai.net/kanagawa/area/14103/list/",
+     r"https://www\.chintai\.net/detail/bk/[A-Za-z0-9]+/", ["新子安"]),
+    ("SUUMO",
+     "https://suumo.jp/chintai/tokyo/sc_shinagawa/",
+     r"https://suumo\.jp/chintai/jnc_[0-9]+/", ["大井町", "大森"]),
 ]
 MAX_NEW_PER_SITE = 15
 
 
 def discover(known_urls):
-    found = {}
+    found = {}   # url -> (source, required_stations or None)
     site_ok = {}
-    for name, search_url, pattern in SEARCH_PAGES:
+    for name, search_url, pattern, required in SEARCH_PAGES:
         status, body = fetch(search_url)
-        site_ok[name] = status == 200
+        site_ok[name] = site_ok.get(name, True) and status == 200
         if status != 200:
             continue
         for url in sorted(set(re.findall(pattern, body))):
             url = url.split("?")[0]
-            if url not in known_urls:
-                found[url] = name
+            if url not in known_urls and url not in found:
+                found[url] = (name, required)
         time.sleep(1)
     return found, site_ok
 
@@ -217,7 +250,7 @@ def verify_and_discover(data, do_discover=True):
         found, dok = discover(set(known))
         site_ok.update(dok)
         per_site = {}
-        for url, source in found.items():
+        for url, (source, required) in found.items():
             if per_site.get(source, 0) >= MAX_NEW_PER_SITE:
                 continue
             per_site[source] = per_site.get(source, 0) + 1
@@ -227,6 +260,10 @@ def verify_and_discover(data, do_discover=True):
             text = page_text(body)
             d = parse_detail(text)
             d["_raw"] = text
+            if required:
+                st = d.get("station") or ""
+                if not any(s in st for s in required):
+                    continue
             rc, ic = card_status(text)
             cat = None
             if qualifies(d, rc, ic, "solo"):
@@ -332,7 +369,7 @@ li{{font-size:13px;margin:6px 0}} li span{{color:#555}}
 <div id="cards">{cards}</div>
 <section><h2 style="font-size:15px">検索履歴</h2><ul>{runs_html}</ul></section>
 <section><h2 style="font-size:15px">掲載終了</h2><ul>{gone_html or '<li>なし</li>'}</ul></section>
-<p style="font-size:12px;color:#777">条件: 大田区／2階以上／20㎡以上／1R除外／バス・トイレ別／木造除外／家賃・初期費用ともカード決済可が必須。空室の最終確認は不動産会社への問い合わせ時に行ってください。</p>
+<p style="font-size:12px;color:#777">条件: 大田区（池上線・多摩川線優先）＋JR京浜東北線の大森・大井町・川崎・鶴見・新子安／駅徒歩15分以内／2階以上／20㎡以上／1R除外／バス・トイレ別／木造除外／家賃・初期費用ともカード決済可が必須。空室の最終確認は不動産会社への問い合わせ時に行ってください。</p>
 </main>
 <script>
 function show(cat){{
