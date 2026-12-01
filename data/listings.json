@@ -35,13 +35,14 @@
    "firstSeenAt": "2026-11-29",
    "floor": 3,
    "initialCard": "ok",
+   "isFavorite": true,
    "isNew": false,
    "keyMoney": "7.4万円",
    "lastSeenAt": "2026-12-01",
    "layout": "1K",
    "managementFee": 4000,
    "name": "カーサ セキザワ 3階",
-   "notes": "バス・トイレ別。家賃クレジット払い可・初期費用クレジット払い可（エイブルメリットプラン利用が条件）。カーサ セキザワ同建物・同タイプ。",
+   "notes": "バス・トイレ別。家賃クレジット払い可・初期費用クレジット払い可（エイブルメリットプラン利用が条件）。カーサ セキザワ同建物・同タイプ。角部屋。一人暮らし向けの本命に切替（2026-11-30）。12月下旬空き予定（2026-11-30確認）。",
    "rent": 74000,
    "rentCard": "ok",
    "source": "CHINTAI",
@@ -185,12 +186,10 @@
  ],
  "runs": [
   {
+   "goneCount": 0,
+   "newCount": 0,
+   "note": "再確認: 継続4件 / 対象外0件 / 掲載終了0件 / 確認できず0件 / 新規0件",
    "runAt": "2026-12-01T07:45:02+09:00",
-   "status": "success",
-   "newCount": 0,
-   "goneCount": 0,
-   "totalActive": 4,
-   "note": "再確認: 継続4件 / 対象外0件 / 掲載終了0件 / 確認できず0件 / 新規0件",
    "sources": [
     {
      "name": "CHINTAI",
@@ -208,15 +207,15 @@
      "name": "athome",
      "ok": true
     }
-   ]
+   ],
+   "status": "success",
+   "totalActive": 4
   },
   {
+   "goneCount": 0,
+   "newCount": 0,
+   "note": "再確認: 継続4件 / 対象外0件 / 掲載終了0件 / 確認できず0件 / 新規0件",
    "runAt": "2026-12-01T03:20:46+09:00",
-   "status": "success",
-   "newCount": 0,
-   "goneCount": 0,
-   "totalActive": 4,
-   "note": "再確認: 継続4件 / 対象外0件 / 掲載終了0件 / 確認できず0件 / 新規0件",
    "sources": [
     {
      "name": "CHINTAI",
@@ -234,15 +233,15 @@
      "name": "athome",
      "ok": true
     }
-   ]
+   ],
+   "status": "success",
+   "totalActive": 4
   },
   {
+   "goneCount": 0,
+   "newCount": 0,
+   "note": "再確認: 継続4件 / 対象外0件 / 掲載終了0件 / 確認できず0件 / 新規0件",
    "runAt": "2026-11-30T22:15:20+09:00",
-   "status": "success",
-   "newCount": 0,
-   "goneCount": 0,
-   "totalActive": 4,
-   "note": "再確認: 継続4件 / 対象外0件 / 掲載終了0件 / 確認できず0件 / 新規0件",
    "sources": [
     {
      "name": "CHINTAI",
@@ -260,15 +259,15 @@
      "name": "athome",
      "ok": true
     }
-   ]
+   ],
+   "status": "success",
+   "totalActive": 4
   },
   {
+   "goneCount": 0,
+   "newCount": 0,
+   "note": "再確認: 継続4件 / 対象外0件 / 掲載終了0件 / 確認できず0件 / 新規0件",
    "runAt": "2026-11-30T13:57:02+09:00",
-   "status": "success",
-   "newCount": 0,
-   "goneCount": 0,
-   "totalActive": 4,
-   "note": "再確認: 継続4件 / 対象外0件 / 掲載終了0件 / 確認できず0件 / 新規0件",
    "sources": [
     {
      "name": "CHINTAI",
@@ -286,15 +285,15 @@
      "name": "athome",
      "ok": true
     }
-   ]
+   ],
+   "status": "success",
+   "totalActive": 4
   },
   {
-   "runAt": "2026-11-30T12:20:11+09:00",
-   "status": "success",
-   "newCount": 0,
    "goneCount": 0,
-   "totalActive": 4,
+   "newCount": 0,
    "note": "再確認: 継続4件 / 対象外0件 / 掲載終了0件 / 確認できず0件 / 新規0件",
+   "runAt": "2026-11-30T12:20:11+09:00",
    "sources": [
     {
      "name": "CHINTAI",
@@ -304,7 +303,9 @@
      "name": "HOME'S",
      "ok": true
     }
-   ]
+   ],
+   "status": "success",
+   "totalActive": 4
   },
   {
    "goneCount": 0,
