@@ -11,7 +11,7 @@
    "initialCard": "ok",
    "isNew": false,
    "keyMoney": "7.6万円",
-   "lastSeenAt": "2026-12-05",
+   "lastSeenAt": "2026-12-06",
    "layout": "1K",
    "managementFee": 4000,
    "name": "カーサ セキザワ 202号室",
@@ -38,7 +38,7 @@
    "isFavorite": true,
    "isNew": false,
    "keyMoney": "7.4万円",
-   "lastSeenAt": "2026-12-05",
+   "lastSeenAt": "2026-12-06",
    "layout": "1K",
    "managementFee": 4000,
    "name": "カーサ セキザワ 3階",
@@ -64,7 +64,7 @@
    "initialCard": "ok",
    "isNew": false,
    "keyMoney": "12.5万円",
-   "lastSeenAt": "2026-12-05",
+   "lastSeenAt": "2026-12-06",
    "layout": "2DK",
    "managementFee": 5000,
    "name": "インペリアルガーデン",
@@ -90,7 +90,7 @@
    "initialCard": "ok",
    "isNew": false,
    "keyMoney": "0",
-   "lastSeenAt": "2026-12-05",
+   "lastSeenAt": "2026-12-06",
    "layout": "1LDK",
    "managementFee": 15000,
    "name": "メゾン・ド・グラース馬込 205号室",
@@ -185,6 +185,32 @@
   }
  ],
  "runs": [
+  {
+   "runAt": "2026-12-06T03:06:14+09:00",
+   "status": "success",
+   "newCount": 0,
+   "goneCount": 0,
+   "totalActive": 4,
+   "note": "再確認: 継続4件 / 対象外0件 / 掲載終了0件 / 確認できず0件 / 新規0件",
+   "sources": [
+    {
+     "name": "CHINTAI",
+     "ok": true
+    },
+    {
+     "name": "HOME'S",
+     "ok": true
+    },
+    {
+     "name": "SUUMO",
+     "ok": false
+    },
+    {
+     "name": "athome",
+     "ok": true
+    }
+   ]
+  },
   {
    "runAt": "2026-12-05T03:19:48+09:00",
    "status": "success",
@@ -420,5 +446,5 @@
    "totalActive": 4
   }
  ],
- "updatedAt": "2026-12-05T03:19:48+09:00"
+ "updatedAt": "2026-12-06T03:06:14+09:00"
 }
