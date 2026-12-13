@@ -11,7 +11,7 @@
    "initialCard": "ok",
    "isNew": false,
    "keyMoney": "7.6万円",
-   "lastSeenAt": "2026-12-13",
+   "lastSeenAt": "2026-12-14",
    "layout": "1K",
    "managementFee": 4000,
    "name": "カーサ セキザワ 202号室",
@@ -42,13 +42,13 @@
    "layout": "1K",
    "managementFee": 4000,
    "name": "カーサ セキザワ 3階",
-   "notes": "バス・トイレ別。家賃クレジット払い可・初期費用クレジット払い可（エイブルメリットプラン利用が条件）。カーサ セキザワ同建物・同タイプ。角部屋。一人暮らし向けの本命に切替（2026-11-30）。12月下旬空き予定（2026-11-30確認）。",
+   "notes": "バス・トイレ別。家賃クレジット払い可・初期費用クレジット払い可（エイブルメリットプラン利用が条件）。カーサ セキザワ同建物・同タイプ。角部屋。一人暮らし向けの本命に切替（2026-11-30）。12月下旬空き予定（2026-11-30確認）。 掲載終了を確認。",
    "rent": 74000,
    "rentCard": "ok",
    "source": "CHINTAI",
    "sourceUrl": "https://www.chintai.net/detail/bk/0000000220000000007858680003/",
    "station": "多摩川駅",
-   "status": "active",
+   "status": "gone",
    "structure": "鉄筋コンクリート",
    "totalFloors": 4,
    "walkMinutes": 1
@@ -64,7 +64,7 @@
    "initialCard": "ok",
    "isNew": false,
    "keyMoney": "12.5万円",
-   "lastSeenAt": "2026-12-13",
+   "lastSeenAt": "2026-12-14",
    "layout": "2DK",
    "managementFee": 5000,
    "name": "インペリアルガーデン",
@@ -90,7 +90,7 @@
    "initialCard": "ok",
    "isNew": false,
    "keyMoney": "0",
-   "lastSeenAt": "2026-12-13",
+   "lastSeenAt": "2026-12-14",
    "layout": "1LDK",
    "managementFee": 15000,
    "name": "メゾン・ド・グラース馬込 205号室",
@@ -185,6 +185,32 @@
   }
  ],
  "runs": [
+  {
+   "runAt": "2026-12-14T03:18:26+09:00",
+   "status": "success",
+   "newCount": 0,
+   "goneCount": 1,
+   "totalActive": 3,
+   "note": "再確認: 継続3件 / 対象外0件 / 掲載終了1件 / 確認できず0件 / 新規0件",
+   "sources": [
+    {
+     "name": "CHINTAI",
+     "ok": true
+    },
+    {
+     "name": "HOME'S",
+     "ok": true
+    },
+    {
+     "name": "SUUMO",
+     "ok": true
+    },
+    {
+     "name": "athome",
+     "ok": true
+    }
+   ]
+  },
   {
    "runAt": "2026-12-13T03:18:57+09:00",
    "status": "success",
@@ -628,5 +654,5 @@
    "totalActive": 4
   }
  ],
- "updatedAt": "2026-12-13T03:18:57+09:00"
+ "updatedAt": "2026-12-14T03:18:26+09:00"
 }
